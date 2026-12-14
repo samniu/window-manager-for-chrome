@@ -28,7 +28,11 @@
 **推荐：预编译版（不需要 Xcode）**
 
 1. 到 [Releases](https://github.com/samniu/window-manager-for-chrome/releases) 下载 `window-manager-mac-app-*.zip`，解压。
-2. 双击 `install.command`。如果被 macOS 拦下提示无法验证开发者：右键点它 → 打开 → 再点打开。
+2. 双击 `install.command`。小程序没有苹果签名，macOS 大概率会弹「无法验证开发者」并拒绝打开，这是正常的，按下面走：
+   - 先双击一次（会被拦，这是为了让系统记住）。
+   - 打开「系统设置 → 隐私与安全性」，拉到最下面「安全性」一节，会看到一行关于 `install.command` 被阻止的提示，点「仍要打开」，再输入开机密码确认。
+   - 回到文件夹再双击 `install.command`，这次就能运行了。
+   - 新版 macOS 右键「打开」不一定管用，以上面这条为准。会用终端的也可以在解压文件夹里运行 `xattr -cr .` 清除隔离标记，再双击。
 3. 在每个 Chrome 资料里从 Chrome 应用商店装插件「窗口管家 for Chrome」（每个资料一次）。
 
 **自己编译（源码）**
