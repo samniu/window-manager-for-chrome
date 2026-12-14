@@ -23,28 +23,19 @@
 
 ## 安装
 
-需要：macOS 13 或更新、Google Chrome、Xcode 或「命令行工具」。
+需要：macOS 13 或更新、Google Chrome。
 
-1. **装命令行工具**（装过 Xcode 就跳过）：打开「终端」，运行
-   ```
-   xcode-select --install
-   ```
-2. **编译并安装小程序**：在终端里进入这个文件夹，运行
-   ```
-   ./scripts/install.sh
-   ```
-   它会：编译 → 把小程序（ChromeWindowManager.app，显示名「窗口管家 for Chrome」）放进 `~/Applications` → 登记 Chrome 本地通信 → 启动小程序。
-   成功后屏幕右上角菜单栏会出现一个窗口图标。不需要管理员密码。
-3. **在每个 Chrome 资料里装插件**（每个资料做一次）。最简单是从 Chrome 应用商店装「窗口管家 for Chrome」（商店版 ID `pagebdbiijpkdldcijelmehiekapblii`，install.sh 已经登记好）。也可以自己加载开发版。同一个资料里只留一个：商店版和开发版都装会重复报告窗口。自己加载开发版的步骤：
-   1. 在这个资料的窗口里打开 `chrome://extensions`
-   2. 打开右上角「开发者模式」
-   3. 点「加载已解压的扩展程序」，选本文件夹里的 `extension` 文件夹
-   4. 看一下插件 ID 是不是 `mokceildogloilhfpdihmfmmggmpfham`（由 `manifest.json` 里的 key 固定，所有资料都一样）
-4. **检查连接**：点插件图标，弹出列表底部点「设置」（或在插件上点右键 →「选项」），看到「已连上菜单栏小程序」就好了。
+**推荐：预编译版（不需要 Xcode）**
 
-> 以后改了插件代码，在 `chrome://extensions` 里点一下这个插件的刷新按钮就行，每个资料都要点。
->
-> 从旧版升级：重新运行一次 `./scripts/install.sh`，再到每个资料的 `chrome://extensions` 里点插件的刷新按钮。
+1. 到 [Releases](https://github.com/samniu/window-manager-for-chrome/releases) 下载 `window-manager-mac-app-*.zip`，解压。
+2. 双击 `install.command`。如果被 macOS 拦下提示无法验证开发者：右键点它 → 打开 → 再点打开。
+3. 在每个 Chrome 资料里从 Chrome 应用商店装插件「窗口管家 for Chrome」（每个资料一次）。
+
+**自己编译（源码）**
+
+需要 Xcode 或命令行工具（`xcode-select --install`）。在源码文件夹里运行 `./scripts/install.sh`，它会编译、把小程序放进 `~/Applications`、登记 Chrome 本地通信并启动。不需要管理员密码。插件也可以自己加载开发版：`chrome://extensions` 打开开发者模式，加载 `extension` 文件夹（ID 应为 `mokceildogloilhfpdihmfmmggmpfham`）。同一个资料里商店版和开发版只留一个。
+
+检查连接：点插件图标 → 设置，看到「已连上菜单栏小程序」就好了。
 
 ## 使用
 
