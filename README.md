@@ -27,20 +27,20 @@
 
 **推荐：预编译版（不需要 Xcode）**
 
-1. 到 [Releases](https://github.com/samniu/window-manager-for-chrome/releases) 下载 `window-manager-mac-app-*.zip`，解压。
+1. 到 [Releases](https://github.com/samniu/window-manager-for-chrome/releases) 下载 `window-manager-mac-app-v1.0.2.zip`，双击解压（得到同名文件夹）。
 2. 双击 `install.command`。小程序没有苹果签名，macOS 大概率会弹「无法验证开发者」并拒绝打开，这是正常的，按下面走：
    - 先双击一次（会被拦，这是为了让系统记住）。
    - 打开「系统设置 → 隐私与安全性」，拉到最下面「安全性」一节，会看到一行关于 `install.command` 被阻止的提示，点「仍要打开」，再输入开机密码确认。
    - 回到文件夹再双击 `install.command`，这次就能运行了。
    ![隐私与安全性里点「仍要打开」示意图](docs/gatekeeper-open-anyway.png)
-   - 新版 macOS 右键「打开」不一定管用，以上面这条为准。会用终端的也可以在解压文件夹里运行 `xattr -cr .` 清除隔离标记，再双击。
+   - 新版 macOS 右键「打开」不一定管用，以上面这条为准。会用终端的也可以运行 `xattr -dr com.apple.quarantine ~/Downloads/window-manager-mac-app-v1.0.2`（路径换成你解压出来的文件夹），再双击。
 3. 在每个 Chrome 资料里从 Chrome 应用商店装插件「窗口管家 for Chrome」（每个资料一次）。
 
 **自己编译（源码）**
 
 需要 Xcode 或命令行工具（`xcode-select --install`）。在源码文件夹里运行 `./scripts/install.sh`，它会编译、把小程序放进 `~/Applications`、登记 Chrome 本地通信并启动。不需要管理员密码。插件也可以自己加载开发版：`chrome://extensions` 打开开发者模式，加载 `extension` 文件夹（ID 应为 `mokceildogloilhfpdihmfmmggmpfham`）。同一个资料里商店版和开发版只留一个。
 
-检查连接：点插件图标 → 设置，看到「已连上菜单栏小程序」就好了。
+检查连接：点插件图标 → 设置，点「重新连接」（没装时按钮显示「重新检测」），看到「已连上菜单栏小程序」就好了。
 
 ## 使用
 
