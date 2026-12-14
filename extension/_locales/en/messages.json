@@ -1,0 +1,39 @@
+{
+  "coffeeButton": {
+    "message": "☕ Buy me a coffee"
+  },
+  "coffeeTitle": {
+    "message": "Window Manager for Chrome is free"
+  },
+  "coffeeBody": {
+    "message": "If it helps you, you can buy me a coffee. It keeps Window Manager for Chrome free and helps fund new features."
+  },
+  "contactTitle": {
+    "message": "Contact me"
+  },
+  "contactBody": {
+    "message": "Found a bug, or have an idea to make Window Manager for Chrome better? Email me or find me on 𝕏. I read every message."
+  },
+  "contactEmailButton": {
+    "message": "Email me"
+  },
+  "clickToCopy": {
+    "message": "Click to copy"
+  },
+  "emailCopied": {
+    "message": "Copied"
+  },
+  "privacyLink": {
+    "message": "Privacy policy"
+  },
+  "appName": {
+    "message": "Window Manager for Chrome",
+    "description": "Extension name. Must not start with \"Chrome\" (Chrome Web Store branding rules)."
+  },
+  "appShortName": {
+    "message": "Window Manager"
+  },
+  "appDesc": {
+    "message": "See and switch this Chrome profile's windows. Add the Mac menu-bar app to see every profile's windows at once with ⌃⌥Space."
+  }
+}

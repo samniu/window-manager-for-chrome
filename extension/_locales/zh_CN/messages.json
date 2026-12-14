@@ -1,0 +1,39 @@
+{
+  "coffeeButton": {
+    "message": "☕ 请我喝杯咖啡"
+  },
+  "coffeeTitle": {
+    "message": "窗口管家 for Chrome 完全免费"
+  },
+  "coffeeBody": {
+    "message": "如果它帮到了你，欢迎请我喝杯咖啡。你的支持能让 窗口管家 for Chrome 继续免费，并持续更新。"
+  },
+  "contactTitle": {
+    "message": "联系作者"
+  },
+  "contactBody": {
+    "message": "遇到问题，或者有让 窗口管家 for Chrome 更好用的想法？给我发邮件，或者在 𝕏 上找我。每条我都会看。"
+  },
+  "contactEmailButton": {
+    "message": "给我发邮件"
+  },
+  "clickToCopy": {
+    "message": "点击复制"
+  },
+  "emailCopied": {
+    "message": "已复制"
+  },
+  "privacyLink": {
+    "message": "隐私政策"
+  },
+  "appName": {
+    "message": "窗口管家 for Chrome",
+    "description": "Extension name. Must not start with \"Chrome\" (Chrome Web Store branding rules)."
+  },
+  "appShortName": {
+    "message": "窗口管家"
+  },
+  "appDesc": {
+    "message": "在 Chrome 里列出并切换当前账号的窗口。另装 Mac 菜单栏小程序后，可一次看到所有账号的窗口，⌃⌥Space 随时打开。只在本机运行。"
+  }
+}

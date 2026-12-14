@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Manager for Chrome Privacy Policy</title>
+<style>
+/* VOICE: formal, plain — a well-set policy memo
+   IDEA: a printed one-page notice, English then Chinese
+   PICTURE: none needed; the text is the document
+   COLOUR and TYPE: black on white, one blue accent from the product icon; Inter + Noto Sans SC
+   LAYOUT: single 680px column, language switch at top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14161a,#e8eaed);--muted:light-dark(#555c66,#9aa3ad);--rule:light-dark(#e3e6ea,#2a2f35);--accent:light-dark(#1477c2,#5db4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+
+<style>
+main{max-width:680px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand svg{width:32px;height:32px}
+.switch{display:flex;gap:6px}
+.switch a{padding:6px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.switch a:hover{border-color:var(--accent)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.date{color:var(--muted);margin:0 0 28px;font-size:14px}
+.lead{font-size:17px;border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:0 0 28px}
+h2{font-size:19px;margin:30px 0 8px}
+p,li{max-width:66ch}
+ul{padding-left:20px}
+li{margin:4px 0}
+section+section{border-top:1px solid var(--rule);margin-top:48px;padding-top:40px}
+a{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+</style>
+<main>
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g>
+<defs><mask id="m"><rect x="-8" y="-8" width="48" height="48" fill="#fff"/><rect x="4.5" y="8.5" width="30.0" height="26.0" rx="7.5" fill="#000"/></mask></defs>
+<g mask="url(#m)"><clipPath id="c0"><rect x="0" y="0" width="25" height="21" rx="5"/></clipPath>
+<g clip-path="url(#c0)"><rect x="0" y="0" width="25" height="21" fill="#5468ff" fill-opacity="0.3"/>
+<rect x="0" y="0" width="25" height="8" fill="#5468ff"/></g>
+<rect x="2.0" y="2.0" width="21" height="17" rx="3.0" fill="none" stroke="#5468ff" stroke-width="4"/></g>
+<clipPath id="c7"><rect x="7" y="11" width="25" height="21" rx="5"/></clipPath>
+<g clip-path="url(#c7)"><rect x="7" y="11" width="25" height="21" fill="#dd2256" fill-opacity="0.3"/>
+<rect x="7" y="11" width="25" height="8" fill="#dd2256"/></g>
+<rect x="9.0" y="13.0" width="21" height="17" rx="3.0" fill="none" stroke="#dd2256" stroke-width="4"/>
+</g></svg>
+      Window Manager for Chrome
+    </div>
+    <nav class="switch"><a href="#en">English</a><a href="#zh">中文</a></nav>
+  </div>
+
+  <section id="en" lang="en">
+    <h1>Window Manager for Chrome Privacy Policy</h1>
+    <p class="date">Last updated: December 13, 2026</p>
+    <p class="lead">Window Manager for Chrome (窗口管家 for Chrome) helps you see and switch between the Chrome windows of your different Chrome profiles on a Mac. Everything it reads stays on your computer. It does not send anything to us or to any server.</p>
+
+    <h2>What Window Manager for Chrome does</h2>
+    <p>Window Manager for Chrome has two parts that work together on the same Mac: a Chrome extension that you add to each Chrome profile, and a small menu-bar app. The extension tells the menu-bar app which windows are open in its profile, and switches to a window when you pick it from the list.</p>
+
+    <h2>What the extension reads</h2>
+    <ul>
+      <li>For each window in its own Chrome profile: whether the window is focused or minimized, how many tabs it has, and the title and website address (domain only) of the tab that is showing. It does not read the content of any web page.</li>
+      <li>The email address and account ID of the Google account signed in to that Chrome profile, through Chrome's identity API. These are used only to tell which profile the extension is running in.</li>
+      <li>It does not read, store or handle any password. Signing in stays with Chrome's own profiles.</li>
+    </ul>
+
+    <h2>Where that information goes</h2>
+    <ul>
+      <li>The extension sends this information only to the Window Manager for Chrome menu-bar app on the same Mac, through Chrome's native messaging and a local connection that only your user account can open.</li>
+      <li>Nothing is sent over the internet, to us, or to any third party. We do not run any server that receives it.</li>
+    </ul>
+
+    <h2>Information stored on your device</h2>
+    <ul>
+      <li>In the extension's local storage: which Chrome profile the extension belongs to (if you chose it by hand) and how the toolbar icon should mark the account.</li>
+      <li>In the menu-bar app's folder on your Mac: the names, colors and icons you give each profile, and which profiles have connected before.</li>
+      <li>The menu-bar app also reads Chrome's own profile list and profile pictures from your Mac to show them in the list. This stays on your Mac.</li>
+    </ul>
+
+    <h2>“Buy me a coffee” payments</h2>
+    <ul>
+      <li>Window Manager for Chrome is free. Supporting it is optional.</li>
+      <li>The “Buy me a coffee” button opens a Stripe payment page in a new tab. The extension itself does not collect, see or store any payment information.</li>
+      <li>If you choose to pay, Stripe collects your payment details and email address under its own privacy policy. We can see your email address and payment record in our Stripe account. We never see your full card number.</li>
+    </ul>
+
+    <h2>Contacting the author</h2>
+    <p>The “Email me” button opens your own email program with a new message. The 𝕏 button opens the author's 𝕏 profile in a new tab. Nothing is sent unless you send it yourself.</p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not collect your browsing history or the content of pages you visit.</li>
+      <li>We do not use analytics, advertising or tracking tools.</li>
+      <li>We do not sell, rent or share your information.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li>tabs: to read the window list, tab counts and the title and domain of the showing tab, and to open the payment and 𝕏 pages in a new tab.</li>
+      <li>nativeMessaging: to talk to the menu-bar app on the same Mac.</li>
+      <li>identity and identity.email: to read which Google account is signed in to this Chrome profile, so the right profile is matched.</li>
+      <li>storage: to keep the settings listed above on your device.</li>
+      <li>alarms: to reconnect to the menu-bar app if the connection drops.</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <p>You can remove the extension at any time from chrome://extensions, which deletes the settings it stores. You can remove the menu-bar app with its uninstall script. To ask about a payment record or anything in this policy, email <a href="mailto:runfor0x@gmail.com">runfor0x@gmail.com</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we will update the date at the top of this page. A copy of this policy also comes inside the extension (Settings, “Privacy policy”).</p>
+  </section>
+
+  <section id="zh" lang="zh-CN">
+    <h1>窗口管家 for Chrome 隐私政策</h1>
+    <p class="date">更新日期：2026 年 12 月 13 日</p>
+    <p class="lead">窗口管家 for Chrome 帮你在 Mac 上查看并切换不同 Chrome 资料的窗口。它读到的一切都留在你的电脑上，不会发送给我们或任何服务器。</p>
+
+    <h2>窗口管家 for Chrome 做什么</h2>
+    <p>窗口管家 for Chrome 由两部分组成，在同一台 Mac 上配合使用：装在每个 Chrome 资料里的扩展，和一个菜单栏小程序。扩展把本资料打开了哪些窗口告诉菜单栏小程序；你在列表里选中某个窗口时，扩展负责切换过去。</p>
+
+    <h2>扩展读取哪些内容</h2>
+    <ul>
+      <li>本资料里每个窗口的状态：是否在最前面、是否最小化、有几个标签页，以及当前显示的标签页的标题和网站域名。它不读取任何网页的内容。</li>
+      <li>通过 Chrome 的身份接口读取本资料登录的 Google 账号邮箱和账号 ID，只用来判断扩展属于哪个资料。</li>
+      <li>不读取、不保存、不处理任何密码。登录仍然走 Chrome 自带的多资料机制。</li>
+    </ul>
+
+    <h2>这些信息去哪里</h2>
+    <ul>
+      <li>扩展只把这些信息发给同一台 Mac 上的 窗口管家 for Chrome 菜单栏小程序，走 Chrome 的本地通信（native messaging）和只有你的用户账户能打开的本地连接。</li>
+      <li>不会通过网络发送，不会发给我们，也不会发给任何第三方。我们没有任何接收这些信息的服务器。</li>
+    </ul>
+
+    <h2>保存在你设备上的信息</h2>
+    <ul>
+      <li>扩展的本地存储里：你手动指定的扩展所属资料，以及工具栏图标怎样标记账号。</li>
+      <li>菜单栏小程序在你 Mac 上的文件夹里：你给每个资料设的名称、颜色和图标，以及哪些资料连接过。</li>
+      <li>菜单栏小程序还会读取 Chrome 在你 Mac 上保存的资料列表和资料头像，用来在列表里显示。这些都留在你的 Mac 上。</li>
+    </ul>
+
+    <h2>「请我喝杯咖啡」付款</h2>
+    <ul>
+      <li>窗口管家 for Chrome 免费使用，付款完全自愿。</li>
+      <li>「请我喝杯咖啡」按钮会在新标签页打开 Stripe 的付款页面。扩展本身不会收集、查看或保存任何付款信息。</li>
+      <li>如果你选择付款，Stripe 会按照它自己的隐私政策收集你的付款信息和邮箱。我们能在 Stripe 账户里看到你的邮箱和付款记录，但看不到完整的卡号。</li>
+    </ul>
+
+    <h2>联系作者</h2>
+    <p>「给我发邮件」按钮会打开你自己的邮件程序并新建一封邮件；𝕏 按钮会在新标签页打开作者的 𝕏 主页。除非你自己发送，否则不会发出任何内容。</p>
+
+    <h2>我们不会做的事</h2>
+    <ul>
+      <li>不收集你的浏览记录或你访问的页面内容。</li>
+      <li>不使用任何统计分析、广告或追踪工具。</li>
+      <li>不出售、出租或分享你的信息。</li>
+    </ul>
+
+    <h2>权限说明</h2>
+    <ul>
+      <li>tabs：读取窗口列表、标签页数量和当前标签页的标题与域名，并在新标签页打开付款页和 𝕏 主页。</li>
+      <li>nativeMessaging：和同一台 Mac 上的菜单栏小程序通信。</li>
+      <li>identity 和 identity.email：读取本资料登录的 Google 账号，用来对上正确的资料。</li>
+      <li>storage：在你的设备上保存上面列出的设置。</li>
+      <li>alarms：连接断开时自动重新连接菜单栏小程序。</li>
+    </ul>
+
+    <h2>你的选择</h2>
+    <p>你可以随时在 chrome://extensions 里移除扩展，它保存的设置会一起删除；菜单栏小程序可以用卸载脚本移除。对付款记录或本政策有疑问，请发邮件到 <a href="mailto:runfor0x@gmail.com">runfor0x@gmail.com</a>。</p>
+
+    <h2>变更</h2>
+    <p>如果本政策有变化，我们会更新页面顶部的日期。插件里也带了一份本政策（设置页底部的「隐私政策」）。</p>
+  </section>
+</main>
+</body>
+</html>

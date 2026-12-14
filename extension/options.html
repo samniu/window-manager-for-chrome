@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>窗口管家 · 本资料设置</title>
+<style>
+  body { font: 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; max-width: 560px; margin: 40px auto; color: #222; padding: 0 16px; }
+  h1 { font-size: 20px; }
+  .row { margin: 14px 0; }
+  .label { color: #666; font-size: 12px; margin-bottom: 4px; }
+  .ok { color: #1a7f37; } .bad { color: #c62828; }
+  /* 没装 Mac 小程序：只是说明，不是报错。 */
+  .info { background: #5468ff12; border: 1px solid #5468ff33; border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+  .info p { margin: 0 0 6px; }
+  .info p:last-child { margin-bottom: 0; }
+  .info a { color: #1a73e8; font-weight: 600; }
+  .tech { color: #999; font-size: 11px; margin-top: 6px; word-break: break-all; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid #0002; }
+  select, button { font: inherit; padding: 4px 8px; }
+  .hint { color: #777; font-size: 12px; line-height: 1.6; }
+  code { background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+/* 「请我喝杯咖啡」+「联系作者」卡片样式（放进设置页的 <style> 或单独引用） */
+.sk-card { background: var(--card, #fff); border: 1px solid var(--line, #e6ecf0); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+.sk-card h2 { font-size: 17px; margin: 0 0 8px; }
+.sk-card p { margin: 0 0 10px; }
+.sk-muted { color: var(--muted, #536471); font-size: 14px; }
+.sk-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.sk-btn { padding: 10px 22px; border-radius: 9999px; border: 0; background: rgb(29,155,240); color: #fff; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; }
+.sk-btn.ghost { background: transparent; color: var(--fg, #0f1419); border: 1px solid var(--line, #e6ecf0); font-weight: 600; }
+.sk-card.coffee { display: flex; gap: 16px; align-items: flex-start; border: 2px solid #f5b544;
+  background: linear-gradient(135deg, rgba(255,214,140,.18), transparent 60%), var(--card, #fff); }
+.sk-cup { font-size: 40px; line-height: 1; }
+.sk-body { flex: 1; }
+#skCoffee { background: #f5a623; color: #1f1300; }
+#skCoffee:hover { background: #f0991a; }
+#skEmailText { cursor: pointer; }
+#skCopied { color: #00ba7c; }
+</style>
+</head>
+<body>
+  <h1>窗口管家 · 本资料设置</h1>
+<!-- 「请我喝杯咖啡」卡片：放在设置页显眼的位置（比如最上面） -->
+<div class="sk-card coffee" id="skCoffeeCard">
+  <div class="sk-cup">☕</div>
+  <div class="sk-body">
+    <h2 data-i18n="coffeeTitle"></h2>
+    <p class="sk-muted" data-i18n="coffeeBody"></p>
+    <div class="sk-row"><button class="sk-btn" id="skCoffee" data-i18n="coffeeButton"></button></div>
+  </div>
+</div>
+
+  <div class="row">
+    <div class="label">版本</div>
+    <div id="version">-</div>
+  </div>
+
+  <div class="row">
+    <div class="label">连接状态</div>
+    <div id="conn">读取中…</div>
+  </div>
+
+  <div class="row">
+    <div class="label">Chrome 登录的账号</div>
+    <div id="email">-</div>
+  </div>
+
+  <div class="row appOnly">
+    <div class="label">在窗口管家里显示为</div>
+    <div id="style">-</div>
+    <div class="hint">名称、颜色和图标在 Mac 菜单栏的窗口管家里改（菜单 → 账号标识设置…），这里会自动同步。</div>
+  </div>
+
+  <div class="row">
+    <div class="label">工具栏图标上的账号标记</div>
+    <label><input type="radio" name="badgeMode" value="none"> 不标记：固定图标，后面蓝色、前面红色（默认）</label><br>
+    <label><input type="radio" name="badgeMode" value="text"> 文字角标（名称的 1–2 个字）</label><br>
+    <label><input type="radio" name="badgeMode" value="color"> 前面的窗口换成账号颜色</label>
+    <div class="hint">只影响这个资料的工具栏图标。每个资料可以分开设。<span id="badgeNeedsApp" hidden>文字角标和账号颜色要装了 Mac 小程序才有，没装时显示固定图标。</span></div>
+  </div>
+
+  <div class="row appOnly">
+    <div class="label">这个插件属于哪个 Chrome 资料</div>
+    <select id="dir"></select>
+    <button id="save">保存</button>
+    <span id="saved" class="ok"></span>
+    <div class="hint">一般保持「自动识别」就行：窗口管家会按这个资料登录的 Google 账号去匹配。<br>
+      如果这个资料没有登录 Chrome（只在网页里登录了 Gmail），自动识别会失败，就在这里手动选一下。</div>
+  </div>
+
+  <div class="row">
+    <button id="reconnect">重新连接</button>
+    <div class="tech" id="tech" hidden></div>
+  </div>
+
+  <div style="margin-top:28px"></div>
+<!-- 「联系作者」卡片 -->
+<div class="sk-card">
+  <h2 data-i18n="contactTitle"></h2>
+  <p class="sk-muted" data-i18n="contactBody"></p>
+  <div class="sk-row">
+    <button class="sk-btn" id="skEmail" data-i18n="contactEmailButton"></button>
+    <button class="sk-btn ghost" id="skX"></button>
+  </div>
+  <p class="sk-muted" style="margin:10px 0 0"><span id="skEmailText"></span> <span id="skCopied"></span></p>
+</div>
+
+<!-- 页脚：隐私政策链接 -->
+<footer style="text-align:center;font-size:14px;margin:24px 0 8px">
+  <a id="skPrivacy" target="_blank" data-i18n="privacyLink" style="color:#1a73e8"></a>
+</footer>
+
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+  <script src="support.js"></script>
+</body>
+</html>
