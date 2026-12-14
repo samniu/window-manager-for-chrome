@@ -5,6 +5,6 @@ var SUPPORT_CONFIG = {
   CONTACT_EMAIL: "runfor0x@gmail.com",
   X_HANDLE: "Runfor0x",
   // Mac 小程序的下载页（.dmg 或说明页）。留空时，插件里不放链接，只说明小程序还没开放下载。
-  APP_DOWNLOAD_URL: "",
+  APP_DOWNLOAD_URL: "https://github.com/samniu/window-manager-for-chrome/releases",
   PRIVACY_URL: "https://samniu.github.io/window-manager-for-chrome/privacy.html" // 公开的隐私政策网址；留空就打开插件自带的 privacy.html
 };
