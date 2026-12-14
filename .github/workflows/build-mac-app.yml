@@ -1,0 +1,33 @@
+name: Build Mac app
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: macos-14
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: ./scripts/build.sh
+      - name: Package prebuilt zip
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          mkdir -p dist
+          cp -R build/ChromeWindowManager.app dist/
+          cp scripts/install-prebuilt.sh dist/install.command
+          chmod +x dist/install.command
+          cd dist && zip -qry "../window-manager-mac-app-v${VERSION}.zip" . && cd ..
+          ls -la window-manager-mac-app-*.zip
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-app
+          path: window-manager-mac-app-*.zip
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: window-manager-mac-app-*.zip
