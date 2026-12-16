@@ -130,3 +130,7 @@
 - **v1.2.0**：切到别的资料时先回到它原来的窗口（最近用过的排第一），只有真的没有窗口才新开；没装插件的资料会在列表里标出来；插件认不出资料时，在弹窗里直接选。
 - **v1.1.0**：点插件图标弹出所有账号的窗口列表，可搜索，点一下切换。快捷键改成 ⌃⌥Space。
 - **v1.0.0**：第一版：菜单栏小程序、总览面板、每个资料的插件、账号名称和颜色设置。
+
+## Need a custom Chrome extension?
+
+I built Window Manager for Chrome myself, from the extension to the encrypted relay. If you need an extension for your own workflow, or an existing one fixed or moved to Manifest V3, you can hire me on Fiverr: https://www.fiverr.com/samniu_data/build-a-custom-chrome-extension-for-you
